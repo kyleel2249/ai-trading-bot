@@ -7,14 +7,14 @@ plugins {
 val configuredApiBaseUrl = providers.gradleProperty("API_BASE_URL").orElse("").get()
 
 android {
-    namespace = "ai.tradingbot.mobile"
+    namespace = "com.aitradingbotmobile"
     compileSdk = 36
     defaultConfig {
-        applicationId = "ai.tradingbot.mobile"
+        applicationId = "com.aitradingbotmobile"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 41
+        versionName = "1.5.1-native"
         buildConfigField("String", "API_BASE_URL", "\"${configuredApiBaseUrl.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
     }
     buildFeatures {
