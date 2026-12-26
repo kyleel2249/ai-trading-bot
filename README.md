@@ -1,18 +1,35 @@
-# AI Trading Bot — Native Android reconstruction
+# AI Trading Bot — Native Kotlin Android reconstruction
 
-This repository contains the initial static reverse-engineering evidence and a native Kotlin/Jetpack Compose reconstruction scaffold for the supplied `AI Trading Bot.apk`.
+This repository contains the native Kotlin/Jetpack Compose reconstruction and reverse-engineering evidence for the supplied AI Trading Bot Android package.
 
-## Status
-- APK archive inventory and static bundle-string extraction: initial pass completed.
-- Reverse-engineering report: `docs/REVERSE_ENGINEERING_REPORT.md`.
-- Native Android starter project: Kotlin + Jetpack Compose under `app/`.
-- Broker APIs, authentication, strategies, and real order execution: not implemented yet. Start/Stop is a local UI preview only and does not contact a server or place trades.
-- Exact screen parity and functional parity require runtime inspection, validated backend contracts, and authorised test credentials.
+## Recovered APK identity
+- Package: `com.aitradingbotmobile`
+- Original version: `1.5.1` (versionCode 40)
+- Original SDK range: min 24, target/compile 36
+- Native reconstruction package: same application ID, versionCode 41
+- Original app uses a React Native client bundle, Firebase components, Google Play Billing, OANDA and MT5 client flows.
+
+## Repository contents
+- `docs/REVERSE_ENGINEERING_REPORT.md`: architecture, routes, integrations and manifest findings.
+- `docs/EXTRACTED_CLIENT_EVIDENCE.md`: evidence recovered from the actual APK.
+- `docs/IMPLEMENTATION_PLAN.md`: sequential implementation and production acceptance gates.
+- `tools/analyze_apk.py`: repeatable APK inventory and curated route-presence extractor.
+- `app/`: Kotlin/Jetpack Compose Android project.
+- `app/src/main/java/.../data`: route catalogue, HTTPS API configuration and bounded read-only API probe.
+- `app/src/main/java/.../security`: Android Keystore-backed token storage.
+- `.github/workflows/android-ci.yml`: Python tests, Kotlin unit tests, debug build and minified release build.
 
 ## Build
-Open in Android Studio with JDK 17 and Android SDK 35, then sync and build. A Gradle wrapper is not included in this initial commit.
+Requires JDK 17, Gradle 8.11.1 and Android SDK 36.
 
-## Security
-Do not commit broker credentials, access tokens, signing keys, or production environment files. Live order execution must remain disabled until broker permissions, sizing, risk controls, and emergency-stop behaviour are independently verified.
+Supply the authorised HTTPS API origin as a Gradle property:
+```bash
+gradle -PAPI_BASE_URL=https://your-authorised-api.example/ testDebugUnitTest assembleDebug assembleRelease
+```
 
-The supplied original APK is not included; findings are recorded under `docs/` and `forensics/`.
+The API origin is not guessed or hardcoded. Do not put tokens or broker credentials in Gradle properties committed to source control.
+
+## Safety and signing
+The reconstructed application uses the original package ID so it can occupy the same Android application identity. Updating an already-installed original APK still requires the original signing key; without it Android will reject an in-place update. A separately signed test build can be installed after uninstalling the original, but that removes its local app data.
+
+Trading mutations remain fail-closed until the original service contract, authentication flow, broker request/response payloads, strategy execution semantics and risk controls are verified. Client route strings alone are not sufficient evidence to place real orders. No demo/live credentials or signing keys are included.
