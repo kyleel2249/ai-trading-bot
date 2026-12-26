@@ -73,3 +73,22 @@ The manifest has not yet been decoded into a complete permission/component repor
 ## 8. Evidence limitations
 
 This is an initial static analysis, not complete reverse engineering. A faithful functional clone cannot be guaranteed from the APK alone when server-side business logic, remote configuration, broker credentials, or proprietary backend services are not included. Runtime captures and authorised test access are needed to close those gaps.
+
+
+## 9. Decoded Android manifest (binary XML)
+
+The supplied manifest was decoded directly from the APK's Android binary XML string pool and start-element records:
+
+- Original app version: `1.5.1` (versionCode `40`).
+- Package: `com.aitradingbotmobile`.
+- `minSdkVersion=24`; `targetSdkVersion=36`; `compileSdkVersion=36`.
+- Main activity: `com.aitradingbotmobile.MainActivity`, exported, `singleTask` launch mode.
+- Application class: `com.pairip.application.Application`.
+- `android:allowBackup=false`; `android:usesCleartextTraffic=false`; native libraries are not extracted from the APK at install time.
+- Deep link: verified HTTPS host `autotraderbot.ai`, path prefix `/r/`, with auto-verify enabled.
+- Explicit permissions include INTERNET, POST_NOTIFICATIONS, USE_BIOMETRIC, USE_FINGERPRINT, WAKE_LOCK, ACCESS_NETWORK_STATE, Google Play BILLING, Firebase C2DM receive, and Play licensing.
+- Providers and services include React Native WebView file provider, Firebase Crashlytics and Messaging components, Firebase initialization, Google sign-in, Play Billing, AndroidX Startup, and profile installer components.
+- Crashlytics collection is disabled in manifest metadata.
+- The main activity is the only app activity declared with the launcher intent filter; the app also declares several library-owned activities, services, receivers and providers.
+
+This is a manifest-level observation. The full binary manifest is not included in the repository; only the findings are recorded. Exported library receivers/services should be checked against their permissions and intent filters during the security review.
