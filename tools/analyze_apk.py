@@ -14,17 +14,14 @@ PRINTABLE_RE = re.compile(rb"[\x20-\x7e]{4,}")
 def analyse(apk: Path) -> dict:
     with zipfile.ZipFile(apk) as archive:
         infos = archive.infolist()
-        bundle = archive.read("assets/index.android.bundle") if "assets/index.android.bundle" in archive.namelist() else b""
-        searchable = bundle + b"\n" + b"\n".join(
-            archive.read(name) for name in archive.namelist()
-            if name.endswith((".dex", ".xml")) and name != "AndroidManifest.xml"
-        )
+        names = set(archive.namelist())
+        bundle = archive.read("assets/index.android.bundle") if "assets/index.android.bundle" in names else b""
         routes = sorted({x.decode("utf-8", "replace") for x in ROUTE_RE.findall(bundle)})
         urls = sorted({x.decode("utf-8", "replace") for x in URL_RE.findall(bundle)})
         strings = [x.decode("utf-8", "replace") for x in PRINTABLE_RE.findall(bundle)]
         keywords = ("OANDA", "MT5", "AITradingBot", "Create & Edit Bot", "PAYASYO", "MARKET", "HISTORY")
         evidence = sorted({s for s in strings if any(k.lower() in s.lower() for k in keywords)})
-        dex = [i for i in infos if re.fullmatch(r"classes(?:\\d+)?\\.dex", i.filename)]
+        dex = [i for i in infos if re.fullmatch(r"classes(?:\d+)?\.dex", i.filename)]
         return {
             "input": apk.name,
             "apk_size_bytes": apk.stat().st_size,
