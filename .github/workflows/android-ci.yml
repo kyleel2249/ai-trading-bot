@@ -38,7 +38,11 @@ jobs:
         run: |
           SDKMANAGER="$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)"
           test -x "$SDKMANAGER"
+          set +o pipefail
           yes | "$SDKMANAGER" --licenses
+          SDKMANAGER_STATUS=${PIPESTATUS[1]}
+          set -o pipefail
+          test "$SDKMANAGER_STATUS" -eq 0
           "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0"
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
