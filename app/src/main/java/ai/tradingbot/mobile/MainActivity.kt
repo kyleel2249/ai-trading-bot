@@ -1,6 +1,7 @@
 package ai.tradingbot.mobile
 
 import android.os.Bundle
+import ai.tradingbot.mobile.data.ApiConfiguration
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
@@ -35,6 +36,7 @@ private enum class Tab(val label: String) { Home("Home"), Bots("Bots"), Accounts
 private fun TradingBotApp() {
     var selected by remember { mutableStateOf(Tab.Home) }
     var previewRunning by remember { mutableStateOf(false) }
+    val apiConfigured = remember { ApiConfiguration.from(BuildConfig.API_BASE_URL).isConfigured }
     MaterialTheme(colorScheme = darkColorScheme(background = Navy, surface = Panel, primary = Green)) {
         Scaffold(containerColor = Navy, bottomBar = {
             NavigationBar(containerColor = Panel) {
@@ -54,7 +56,7 @@ private fun TradingBotApp() {
             }
         }) { padding ->
             when (selected) {
-                Tab.Home -> HomeScreen(previewRunning, { previewRunning = it }, Modifier.padding(padding))
+                Tab.Home -> HomeScreen(previewRunning, { previewRunning = it }, apiConfigured, Modifier.padding(padding))
                 Tab.Bots -> PlaceholderScreen("Trading bots", "Bot creation, strategy configuration and lifecycle controls will be implemented after API behaviour is verified.", Modifier.padding(padding))
                 Tab.Accounts -> PlaceholderScreen("Trading accounts", "OANDA and MT5 account linking and environment selection.", Modifier.padding(padding))
                 Tab.History -> PlaceholderScreen("Trading history", "Closed trades, positions, performance statistics and filters.", Modifier.padding(padding))
@@ -65,7 +67,7 @@ private fun TradingBotApp() {
 }
 
 @Composable
-private fun HomeScreen(running: Boolean, onRunningChange: (Boolean) -> Unit, modifier: Modifier = Modifier) {
+private fun HomeScreen(running: Boolean, onRunningChange: (Boolean) -> Unit, apiConfigured: Boolean, modifier: Modifier = Modifier) {
     LazyColumn(modifier.fillMaxSize().padding(horizontal = 20.dp), contentPadding = PaddingValues(top = 26.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item {
             Text("AI TRADING BOT", color = Muted, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
@@ -90,6 +92,7 @@ private fun HomeScreen(running: Boolean, onRunningChange: (Boolean) -> Unit, mod
                 }
             }
         }
+        item { MetricCard("API configuration", if (apiConfigured) "Configured" else "Not configured", if (apiConfigured) "HTTPS endpoint supplied; connection not yet verified" else "Set -PAPI_BASE_URL=https://your-api-host/") }
         item { MetricCard("Open positions", "—", "Broker data not connected") }
         item { MetricCard("Account equity", "—", "Broker data not connected") }
         item { MetricCard("Today's P/L", "—", "Performance data not connected") }
