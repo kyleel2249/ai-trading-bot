@@ -1,0 +1,21 @@
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+from analyze_apk import analyse
+
+class ApkAnalysisTest(unittest.TestCase):
+    def test_extracts_route_fragments_and_urls(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            apk = Path(tmp) / "sample.apk"
+            with zipfile.ZipFile(apk, "w") as z:
+                z.writestr("assets/index.android.bundle",
+                           b"prefix /api/bot/start https://autotraderbot.ai/privacy suffix")
+                z.writestr("classes.dex", b"fake dex")
+            result = analyse(apk)
+            self.assertIn("/api/bot/start", result["api_route_fragments"])
+            self.assertIn("https://autotraderbot.ai/privacy", result["urls"])
+            self.assertEqual(1, len(result["dex_files"]))
+
+if __name__ == "__main__":
+    unittest.main()
