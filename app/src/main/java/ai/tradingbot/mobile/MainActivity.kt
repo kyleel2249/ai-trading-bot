@@ -1,4 +1,4 @@
-package ai.tradingbot.mobile
+package com.aitradingbotmobile
 
 import android.os.Bundle
 import ai.tradingbot.mobile.data.ApiConfiguration
