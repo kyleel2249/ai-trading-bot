@@ -25,3 +25,11 @@
 - HTTPS only; secrets must never be committed.
 - Start/stop controls must reflect server-confirmed state, not optimistic local toggles.
 - Emergency stop must be independently available and tested before any live execution is enabled.
+
+## Additional implementation delivered
+- The reconstruction now uses the original package ID `com.aitradingbotmobile`, versionCode 41 and API 36 SDK configuration.
+- The Android manifest mirrors the original verified HTTPS referral deep link, singleTask launcher activity, backup-disabled and cleartext-disabled settings.
+- Home, Bots, Accounts, Positions/History and Settings Compose screens are present.
+- An Android Keystore AES-GCM token vault is implemented for future authenticated sessions.
+- An HTTPS-only API base URL is wired through the `API_BASE_URL` Gradle property and generated BuildConfig value.
+- CI covers the APK analysis utility tests, Kotlin unit tests, debug APK and minified release APK assembly.
