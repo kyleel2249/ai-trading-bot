@@ -43,12 +43,14 @@ jobs:
           gradle-version: '8.11.1'
       - name: Run Kotlin unit tests
         run: gradle --no-daemon testDebugUnitTest
-      - name: Assemble debug APK
-        run: gradle --no-daemon assembleDebug
+      - name: Assemble debug and release APKs
+        run: gradle --no-daemon assembleDebug assembleRelease
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
           name: ai-trading-bot-debug
-          path: app/build/outputs/apk/debug/*.apk
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 14
