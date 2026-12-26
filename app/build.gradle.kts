@@ -1,10 +1,11 @@
-val configuredApiBaseUrl = providers.gradleProperty("API_BASE_URL").orElse("").get()
-
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
+
+val configuredApiBaseUrl = providers.gradleProperty("API_BASE_URL").orElse("").get()
+
 android {
     namespace = "ai.tradingbot.mobile"
     compileSdk = 35
