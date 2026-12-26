@@ -1,0 +1,12 @@
+Input: AI Trading Bot.apk
+APK size: approximately 13 MiB
+AndroidManifest.xml: 25,616 bytes (binary AXML)
+classes.dex: 6,968,780 bytes
+classes2.dex: 35,748 bytes
+classes3.dex: 1,235,072 bytes
+assets/index.android.bundle: 2,305,328 bytes
+assets/fonts/Ionicons.ttf: 389,724 bytes
+assets/dexopt/baseline.prof: 3,402 bytes
+assets/dexopt/baseline.profm: 427 bytes
+Observed package identifier: com.aitradingbotmobile
+No lib/ entries were present in the ZIP inventory.
