@@ -5,7 +5,7 @@ from pathlib import Path
 from analyze_apk import analyse
 
 class ApkAnalysisTest(unittest.TestCase):
-    def test_extracts_routes_from_concatenated_bundle_strings(self):
+    def test_extracts_known_routes_and_urls(self):
         with tempfile.TemporaryDirectory() as tmp:
             apk = Path(tmp) / "sample.apk"
             with zipfile.ZipFile(apk, "w") as z:
@@ -15,8 +15,8 @@ class ApkAnalysisTest(unittest.TestCase):
                 z.writestr("classes.dex", b"fake dex")
                 z.writestr("classes2.dex", b"fake dex 2")
             result = analyse(apk)
-            self.assertIn("/api/bot/start", result["api_route_fragments"])
-            self.assertIn("/api/alert-preferences", result["api_route_fragments"])
+            self.assertIn("/api/bot/start", result["api_route_candidates_found"])
+            self.assertIn("/api/alert-preferences", result["api_route_candidates_found"])
             self.assertIn("https://autotraderbot.ai/privacy", result["urls"])
             self.assertEqual(2, len(result["dex_files"]))
 
