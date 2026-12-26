@@ -14,10 +14,10 @@ This repository contains the native Kotlin/Jetpack Compose reconstruction and re
 - `docs/EXTRACTED_CLIENT_EVIDENCE.md`: evidence recovered from the actual APK.
 - `docs/IMPLEMENTATION_PLAN.md`: sequential implementation and production acceptance gates.
 - `tools/analyze_apk.py`: repeatable APK inventory and curated route-presence extractor.
-- `app/`: Kotlin/Jetpack Compose Android project.
+- `app/`: Kotlin/Jetpack Compose Android project with Home, Bots, Accounts, Positions/History and Settings screens.
 - `app/src/main/java/.../data`: route catalogue, HTTPS API configuration and bounded read-only API probe.
 - `app/src/main/java/.../security`: Android Keystore-backed token storage.
-- `.github/workflows/android-ci.yml`: Python tests, Kotlin unit tests, debug build and minified release build.
+- `.github/workflows/android-ci.yml`: Python tests, Kotlin unit tests, Python and Kotlin unit tests, debug build and minified release build.
 
 ## Build
 Requires JDK 17, Gradle 8.11.1 and Android SDK 36.
