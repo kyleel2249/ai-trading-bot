@@ -10,3 +10,19 @@ assets/dexopt/baseline.prof: 3,402 bytes
 assets/dexopt/baseline.profm: 427 bytes
 Observed package identifier: com.aitradingbotmobile
 No lib/ entries were present in the ZIP inventory.
+
+Decoded Android manifest:
+Original versionName: 1.5.1
+Original versionCode: 40
+Original minSdkVersion: 24
+Original targetSdkVersion: 36
+Original compileSdkVersion: 36
+Main activity: com.aitradingbotmobile.MainActivity (exported, singleTask)
+Application class: com.pairip.application.Application
+allowBackup: false
+usesCleartextTraffic: false
+Verified deep link: https://autotraderbot.ai/r/
+Explicit permissions: INTERNET, POST_NOTIFICATIONS, USE_BIOMETRIC, USE_FINGERPRINT, WAKE_LOCK, ACCESS_NETWORK_STATE, BILLING, C2DM RECEIVE, Play CHECK_LICENSE
+Archive entries: 788
+Curated route candidates found by repeatable extractor: 55
+URL strings found in bundle: 34
