@@ -7,7 +7,7 @@ import re
 import zipfile
 from pathlib import Path
 
-ROUTE_RE = re.compile(rb"/api/[A-Za-z0-9_./?=&{}$-]{2,180}")
+ROUTE_RE = re.compile(rb"/api/(?!api/)[a-z0-9_-]+(?:/(?!api/)[a-z0-9_-]+){0,5}")
 URL_RE = re.compile(rb"https?://[^\x00\s\"'<>]{6,220}")
 PRINTABLE_RE = re.compile(rb"[\x20-\x7e]{4,}")
 
