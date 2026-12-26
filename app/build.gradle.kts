@@ -8,11 +8,11 @@ val configuredApiBaseUrl = providers.gradleProperty("API_BASE_URL").orElse("").g
 
 android {
     namespace = "ai.tradingbot.mobile"
-    compileSdk = 35
+    compileSdk = 36
     defaultConfig {
         applicationId = "ai.tradingbot.mobile"
-        minSdk = 26
-        targetSdk = 35
+        minSdk = 24
+        targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
         buildConfigField("String", "API_BASE_URL", "\"${configuredApiBaseUrl.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
